@@ -1,0 +1,138 @@
+/* Full-page background with soft animation */
+.address-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: bgShift 15s ease infinite;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card styling */
+.address-card {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  width: 420px;
+  max-width: 95%;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.address-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(0, 123, 255, 0.05);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Card hover effect */
+.address-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+.address-card h2 {
+  margin-bottom: 35px;
+  color: #333;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 28px;
+}
+
+/* Input wrapper for floating label effect */
+.address-card .input-group {
+  position: relative;
+  margin: 18px 0;
+}
+
+.address-card input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f9f9f9;
+}
+
+.address-card input:focus {
+  border-color: #007bff;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,123,255,0.2);
+}
+
+.address-card label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.address-card input:focus + label,
+.address-card input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 12px;
+  color: #007bff;
+  background: #fff;
+  padding: 0 4px;
+}
+
+/* Submit button */
+.address-card button {
+  width: 100%;
+  padding: 14px 0;
+  margin-top: 25px;
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.address-card button:hover {
+  background: linear-gradient(135deg, #218838, #1a6f2b);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .address-card {
+    padding: 40px 25px;
+  }
+  .address-card h2 {
+    font-size: 24px;
+  }
+  .address-card button {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+}
